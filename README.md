@@ -1,3 +1,26 @@
+# storage-helper-functions
+
+Functions to help usage of `localStorage` or `sessionStorage`, with optional [lz-string](https://github.com/pieroxy/lz-string) compression for JSON data.
+
+## Installation
+
+`npm i storage-helper-functions`
+
+## Usage
+
+```javascript
+import StorageHelper from "storage-helper-functions";
+
+const storage = new StorageHelper(localStorage, true); // second argument enables compression
+
+storage.store("user", { name: "Alberto" }, "json");
+storage.get("user", "json"); // { name: "Alberto" }
+```
+
+The package is ESM-only and ships TypeScript types.
+
+## API
+
 <a name="StorageHelper"></a>
 
 ## StorageHelper
