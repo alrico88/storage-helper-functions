@@ -3,18 +3,55 @@
   "version": "1.0.2",
   "description": "Functions to help usage of localStorage or sessionStorage",
   "keywords": [
-    "storage",
     "localStorage",
-    "sessionStorage"
+    "sessionStorage",
+    "storage"
   ],
-  "main": "index.js",
-  "repository": "https://github.com/alrico88/storage-helper-functions",
-  "author": "Alberto Rico",
+  "homepage": "https://github.com/alrico88/storage-helper-functions#readme",
+  "bugs": {
+    "url": "https://github.com/alrico88/storage-helper-functions/issues"
+  },
   "license": "MIT",
-  "devDependencies": {
-    "eslint": "^5.4"
+  "author": "Alberto Rico",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alrico88/storage-helper-functions.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test",
+    "coverage": "vp test run --coverage",
+    "check": "vp check",
+    "prepublishOnly": "vp run build",
+    "prepare": "vp config"
   },
   "dependencies": {
-    "lz-string": "^1.4.4"
-  }
+    "lz-string": "^1.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "@vitest/coverage-v8": "5.1.1",
+    "typescript": "^6.0.3",
+    "vite-plus": "1.8.0",
+    "vitest": "5.1.1"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vitest": "5.1.1"
+  },
+  "packageManager": "bun@1.4.5"
 }

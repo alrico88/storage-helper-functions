@@ -1,4 +1,17 @@
-import {compress, decompress} from 'lz-string';
+import LZString from "lz-string";
+
+/**
+ * Minimal storage interface, implemented by `localStorage` and `sessionStorage`
+ */
+export interface StorageProvider {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+}
+
+/**
+ * Format of the stored data
+ */
+export type StorageFormat = "text" | "json";
 
 /**
  * StorageHelper class
@@ -7,6 +20,9 @@ import {compress, decompress} from 'lz-string';
  * @class StorageHelper
  */
 export default class StorageHelper {
+  provider: StorageProvider;
+
+  compressed: boolean;
 
   /**
    * Creates an instance of StorageHelper.
@@ -14,7 +30,7 @@ export default class StorageHelper {
    * @param {boolean} [compressed=false] Option to use compression for strings
    * @memberof StorageHelper
    */
-  constructor(storageProvider, compressed = false) {
+  constructor(storageProvider: StorageProvider, compressed = false) {
     this.provider = storageProvider;
     this.compressed = compressed;
   }
@@ -28,8 +44,8 @@ export default class StorageHelper {
    * @returns {boolean} Whether it is JSON
    * @memberof StorageHelper
    */
-  static isJSONSelected(format) {
-    return format === 'json';
+  static isJSONSelected(format: StorageFormat): boolean {
+    return format === "json";
   }
 
   /**
@@ -40,8 +56,8 @@ export default class StorageHelper {
    * @returns {any} The parsed JSON content
    * @memberof StorageHelper
    */
-  parseJSON(jsonString) {
-    const toParse = this.compressed ? decompress(jsonString) : jsonString;
+  parseJSON(jsonString: string): any {
+    const toParse = this.compressed ? LZString.decompress(jsonString) : jsonString;
     return JSON.parse(toParse);
   }
 
@@ -53,9 +69,9 @@ export default class StorageHelper {
    * @returns {string} JSON string representation
    * @memberof StorageHelper
    */
-  stringifyJSON(json) {
+  stringifyJSON(json: any): string {
     const str = JSON.stringify(json);
-    return this.compressed ? compress(str) : str;
+    return this.compressed ? LZString.compress(str) : str;
   }
 
   /**
@@ -67,10 +83,8 @@ export default class StorageHelper {
    * @returns {void}
    * @memberof StorageHelper
    */
-  store(key, data, format = 'text') {
-    const dataToStore = StorageHelper.isJSONSelected(format)
-      ? this.stringifyJSON(data)
-      : data;
+  store(key: string, data: any, format: StorageFormat = "text"): void {
+    const dataToStore = StorageHelper.isJSONSelected(format) ? this.stringifyJSON(data) : data;
     this.provider.setItem(key, dataToStore);
   }
 
@@ -82,15 +96,15 @@ export default class StorageHelper {
    * @returns {any} - The value of said key
    * @memberof StorageHelper
    */
-  get(key, format = 'text') {
+  get(key: string, format: StorageFormat = "text"): any {
     const data = this.provider.getItem(key);
 
     let toReturn = null;
 
     if (StorageHelper.isJSONSelected(format)) {
       try {
-        toReturn = this.parseJSON(data);
-      } catch (e) {
+        toReturn = this.parseJSON(data as string);
+      } catch {
         toReturn = null;
       }
     } else {
